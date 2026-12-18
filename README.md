@@ -43,10 +43,13 @@ npm run build && npm run start
 
 ```bash
 # Game engine unit tests (Chess + Russian Draughts + Elo)
-npx tsx tests/engines.test.ts
+npx tsx engines.test.ts
 
 # Full API, auth persistence, RBAC, and real-time integration tests (requires running server)
-npx tsx tests/api-integration.test.ts
+npx tsx api-integration.test.ts
+
+# Live board-integrity regression (requires running server)
+npx tsx board-live.test.ts
 ```
 
 ## Static build (flat root: plain HTML / CSS / JavaScript)
@@ -72,10 +75,12 @@ chess-card.jpg        checkers-card.jpg
 - **Offline / GitHub-ready:** open `index.html` directly in a browser, or push the root files to GitHub Pages — Local and Vs Computer modes work fully client-side.
 - **With backend:** the same flat files are mirrored to `public/standalone/` and served at `/standalone/index.html`, where auth, online rooms, matchmaking, leaderboard and history connect to the live Next.js + PostgreSQL API.
 - The full-stack Next.js application remains in `src/` (required by the platform runtime); the flat static build is an additional portable deliverable.
-- Tests: `node tests/static-engines.test.js` (engine rules) and `node tests/static-dom.test.js` (headless DOM load + gameplay smoke test, zero console errors).
+- Tests (all in root, no subfolders): `node static-engines.test.js` (engine rules) and `node static-dom.test.js` (headless DOM load + gameplay smoke test, zero console errors).
 
 ## Documentation
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Module layout, auth persistence, and engine isolation
-- [`docs/API_AND_REALTIME.md`](docs/API_AND_REALTIME.md) — REST endpoints and real-time SSE/WebSocket events
-- [`database/README.md`](database/README.md) — Relational PostgreSQL schema & indexing overview
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Module layout, auth persistence, and engine isolation
+- [`API_AND_REALTIME.md`](API_AND_REALTIME.md) — REST endpoints and real-time SSE/WebSocket events
+- [`DATABASE.md`](DATABASE.md) — Relational PostgreSQL schema & indexing overview
+
+> All deliverable files (game, tests, docs, schema notes, config, artwork) live **flat in the root directory — no subfolders, no `public/`**. The static game and artwork are served straight from the root by two tiny route handlers (`src/app/standalone/*`, `src/app/images/[name]`). The only remaining directories are `src/` (the live Next.js + PostgreSQL server code) and `node_modules/` (installed libraries) — both mandated by the hosting platform, not part of the portable flat game.

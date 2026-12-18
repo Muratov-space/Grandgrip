@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRANDGRID — Chess & Checkers (Static HTML/CSS/JS)</title>
+  <meta name="description" content="Shoxmat va Rus shashkasi (8x8) — toza HTML, CSS, JavaScript. Server bilan onlayn, serversiz lokal va kompyuterga qarshi." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <button class="brand" data-nav="home" aria-label="Bosh sahifa">
+        <svg viewBox="0 0 36 36" class="logo" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="7" class="logo-bg"/><rect x="7" y="7" width="10" height="10" rx="1.5" class="logo-fg"/><rect x="19" y="19" width="10" height="10" rx="1.5" class="logo-fg"/><circle cx="24" cy="12" r="3.8" class="logo-fg"/><path d="M8.5 27.5V22l3.5 2.5 3.5-2.5v5.5z" class="logo-fg"/></svg>
+        <span>GRANDGRID</span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <button data-nav="home">Bosh</button>
+        <button data-nav="games">O'yinlar</button>
+        <button data-nav="chess">Shaxmat</button>
+        <button data-nav="checkers">Shashka</button>
+        <button data-nav="online">Onlayn</button>
+        <button data-nav="leaderboard">Reyting</button>
+        <button data-nav="history">Tarix</button>
+        <button data-nav="settings">Sozlamalar</button>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="Mavzu"></button>
+        <span id="userChip" class="user-chip hidden"></span>
+        <button id="authBtn" class="btn btn-brass">Kirish</button>
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Menyu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="page" data-page="home">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="pill"><span class="dot"></span> Yagona 8x8 strategiya maydoni</div>
+          <h1>Ikki klassik o'yin. <em>Bitta taxta.</em></h1>
+          <p>To'liq qoidalar bilan shaxmat va Rus shashkasi (8x8). Lokal, kompyuterga qarshi yoki onlayn — barchasi bitta akkaunt, reyting va tarix bilan.</p>
+          <div class="hero-cta">
+            <button class="btn btn-brass" data-nav="chess" data-icon="crown">Shaxmat o'ynash</button>
+            <button class="btn btn-ghost" data-nav="checkers" data-icon="layers">Shashka o'ynash</button>
+            <button class="btn btn-emerald" data-nav="online" data-icon="globe">Onlayn lobby</button>
+          </div>
+          <div class="metrics" id="homeMetrics"></div>
+        </div>
+      </div>
+      <div class="cards">
+        <button class="disc-card" data-nav="chess">
+          <h3>Shaxmat</h3><span class="tag">FIDE · 8x8</span>
+          <p>Rokirovka, en passant, promotsiya, uch marta takror, 50 yurish qoidasi, FEN/PGN, undo va 3 darajali AI.</p>
+        </button>
+        <button class="disc-card" data-nav="checkers">
+          <h3>Rus shashkasi</h3><span class="tag">Dama · 8x8</span>
+          <p>Majburiy olish, ko'p sakrash zanjiri, o'rtada damaga aylanish, uchuvchi dama, turkcha olish qoidasi.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- GAMES HUB -->
+    <section class="page hidden" data-page="games">
+      <h1 class="page-title">O'yinlar</h1>
+      <p class="page-sub">Rejimni tanlang va darhol boshlang.</p>
+      <div class="hub-tabs">
+        <button class="hub-tab active" data-hub="CHESS">Shaxmat</button>
+        <button class="hub-tab" data-hub="CHECKERS">Shashka</button>
+      </div>
+      <div id="hubSetup"></div>
+    </section>
+
+    <!-- CHESS / CHECKERS SETUP + ARENA -->
+    <section class="page hidden" data-page="chess">
+      <div id="chessSetupWrap">
+        <h1 class="page-title">Shaxmat</h1>
+        <p class="page-sub">Server qoidalari bilan to'liq engine. Lokal yoki AI tanlang.</p>
+        <div id="chessSetup"></div>
+      </div>
+      <div id="chessArena" class="hidden"></div>
+    </section>
+
+    <section class="page hidden" data-page="checkers">
+      <div id="checkersSetupWrap">
+        <h1 class="page-title">Rus shashkasi (8x8)</h1>
+        <p class="page-sub">Alohida engine: majburiy olish, zanjir, uchuvchi dama.</p>
+        <div id="checkersSetup"></div>
+      </div>
+      <div id="checkersArena" class="hidden"></div>
+    </section>
+
+    <!-- ONLINE -->
+    <section class="page hidden" data-page="online">
+      <h1 class="page-title">Onlayn multiplayer</h1>
+      <p class="page-sub" id="onlineNote">Xona yarating, kod bilan qo'shiling yoki tez matchmaking.</p>
+      <div class="online-grid">
+        <div class="panel">
+          <h2>Xona yaratish</h2>
+          <div class="row-2" id="onlineType"></div>
+          <label class="lbl">Vaqt</label>
+          <select id="onlineTC" class="input"></select>
+          <label class="check"><input type="checkbox" id="onlinePrivate" /> Yopiq xona</label>
+          <button class="btn btn-brass w-full" id="createRoomBtn">Xona yaratish</button>
+          <div id="roomReady" class="room-ready hidden"></div>
+          <hr class="sep" />
+          <h2>Kod bilan qo'shilish</h2>
+          <div class="join-row">
+            <input id="joinCode" class="input mono" placeholder="KOD" maxlength="10" />
+            <button class="btn btn-ghost" id="joinBtn">Qo'shilish</button>
+          </div>
+          <button class="btn btn-emerald w-full" id="matchBtn">Tez matchmaking</button>
+          <p class="hint" id="matchStatus"></p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Ochiq xonalar</h2><button class="icon-btn" id="refreshRooms" aria-label="Yangilash"></button></div>
+          <div id="roomsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section class="page hidden" data-page="leaderboard">
+      <h1 class="page-title">Reyting</h1>
+      <div class="hub-tabs">
+        <button class="hub-tab active" data-lb="CHESS">Shaxmat</button>
+        <button class="hub-tab" data-lb="CHECKERS">Shashka</button>
+      </div>
+      <div id="lbWrap" class="panel"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="page hidden" data-page="history">
+      <h1 class="page-title">O'yinlar tarixi</h1>
+      <div id="historyWrap" class="panel"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page hidden" data-page="settings">
+      <h1 class="page-title">Sozlamalar</h1>
+      <div class="panel settings">
+        <label class="lbl">Mavzu</label>
+        <div class="row-3" id="themeOpts"></div>
+        <label class="lbl">Taxta rangi</label>
+        <div class="row-4" id="boardOpts"></div>
+        <label class="check"><input type="checkbox" id="setCoords" checked /> Koordinatalar</label>
+        <label class="check"><input type="checkbox" id="setHints" checked /> Yurish ko'rsatkichlari</label>
+        <label class="check"><input type="checkbox" id="setSound" checked /> Ovoz</label>
+        <label class="check"><input type="checkbox" id="setAutoQ" /> Avto-dama (shaxmat)</label>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="authTitle">Kirish</h2><button class="icon-btn" id="authClose" aria-label="Yopish"></button></div>
+      <div class="hub-tabs"><button class="hub-tab active" id="tabLogin">Kirish</button><button class="hub-tab" id="tabRegister">Ro'yxatdan o'tish</button></div>
+      <form id="authForm" class="auth-form">
+        <input id="authIdent" class="input" placeholder="Login yoki email" autocomplete="username" />
+        <input id="authUser" class="input hidden" placeholder="Username" autocomplete="username" />
+        <input id="authEmail" class="input hidden" type="email" placeholder="Email" autocomplete="email" />
+        <input id="authPass" class="input" type="password" placeholder="Parol" autocomplete="current-password" />
+        <p class="err hidden" id="authErr"></p>
+        <button class="btn btn-brass w-full" type="submit" id="authSubmit">Kirish</button>
+      </form>
+      <p class="hint">Demo: <code>player</code> / <code>GrandGrid123!</code></p>
+    </div>
+  </div>
+
+  <footer class="footer">GRANDGRID — toza HTML/CSS/JS versiya · Shaxmat & Rus shashkasi 8x8</footer>
+
+  <script src="chess-engine.js"></script>
+  <script src="checkers-engine.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
